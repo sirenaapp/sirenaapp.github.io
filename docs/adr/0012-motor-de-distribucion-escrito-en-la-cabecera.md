@@ -19,7 +19,7 @@ Medido con Mermaid sin código de Sirena, mismo diagrama en cada versión (la
 27-10-2026, idénticos a la 12.1.0, y la 12.3.0, el 09-11-2026, idénticos a la
 12.2.0):
 
-| Configuración | 11.17.2 | 12.0.0 a 12.3.0 |
+| Configuración | 11.17.2 | 12.0.0 a 12.4.1 |
 |---|---|---|
 | por defecto | curvas | ángulo recto |
 | `curve: linear`, sin más | rectas | sin efecto |
@@ -75,3 +75,9 @@ versión 2.2.0).
 
 Al actualizar Mermaid conviene repetir la tabla, por si `elk` empieza a atender
 a la forma de las líneas o cambia otra vez el motor por defecto.
+
+10-12-2026, Mermaid 12.4.1: con un diagrama de flujo de cuatro nodos en
+Chromium, el motor por defecto y `elk` explícito dieron los mismos trazados y
+dimensiones, también al pedir líneas rectas o más separación. Con `dagre`, las
+opciones lineal y escalonada modificaron el trazado y aumentar la separación
+entre nodos ensanchó el dibujo de 370 a 470 unidades de SVG.

@@ -94,3 +94,9 @@ Se confirmó en Sirena y el parche se retiró (ADR 35).
 09-11-2026, Mermaid 12.3.0: la comprobación dio los cuatro fallos como
 vigentes, con sus controles bien, y la repetida a mano con la copia de
 `vendor/mermaid` dio lo mismo. No se retiró ningún parche.
+
+10-12-2026, Mermaid 12.4.1: la comprobación de la copia en `vendor/mermaid`
+volvió a reproducir los cuatro fallos y los cuatro controles salieron bien.
+Se mantienen los parches. Véanse los avisos de
+[12.4.0](https://github.com/sirenaapp/sirenaapp.github.io/issues/7) y
+[12.4.1](https://github.com/sirenaapp/sirenaapp.github.io/issues/8).

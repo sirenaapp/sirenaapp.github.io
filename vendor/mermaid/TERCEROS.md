@@ -1,10 +1,10 @@
 # Bibliotecas incluidas en Mermaid
 
-`vendor/mermaid` es la distribución publicada de Mermaid 12.3.0 (licencia MIT,
+`vendor/mermaid` es la distribución publicada de Mermaid 12.4.1 (licencia MIT,
 © Knut Sveidqvist y colaboradores, [LICENSE.txt](LICENSE.txt)). Esa
 distribución lleva dentro las bibliotecas de las que depende Mermaid. Esta es
 la lista, con la licencia que declara cada una en npm (comprobado el
-09-11-2026):
+10-12-2026):
 
 | Biblioteca | Para qué la usa Mermaid | Licencia |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ los archivos (`@license`).
 
 `scripts/actualizar-mermaid.sh` rehace esta lista al actualizar Mermaid.
 
-## Dependencias de Mermaid 12.3.0 según npm (09-11-2026)
+## Dependencias de Mermaid 12.4.1 según npm (10-12-2026)
 
 - @braintree/sanitize-url: MIT
 - @iconify/utils: MIT
@@ -49,7 +49,7 @@ los archivos (`@license`).
 - elkjs: EPL-2.0 OR GPL-3.0-or-later
 - es-toolkit: MIT
 - katex: MIT
-- khroma: sin dato en npm: comprobar a mano
+- khroma: MIT ([licencia en su repositorio](https://github.com/fabiospampinato/khroma/blob/master/license))
 - marked: MIT
 - roughjs: MIT
 - stylis: MIT
