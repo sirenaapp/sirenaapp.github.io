@@ -29,6 +29,9 @@ corrección haya salido en una versión publicada, y solo uno de los parches
   defecto, en Chromium (Playwright), y mide si el fallo aparece. Primero mide el
   control; si también da fallo, la medición no se fía de esa versión y pide
   comprobarlo a mano. Consulta además el estado de cada incidencia en GitHub.
+  Si no encuentra lo que tiene que medir, o la fórmula del ejemplo no se ha
+  dibujado, tampoco da resultado. Desde Mermaid 13 descarga y registra el
+  complemento de fórmulas, `@mermaid-js/plugin-math`, y lo avisa bajo la tabla.
 - **En el aviso semanal**: cuando sale una versión nueva, el flujo la descarga,
   pasa la comprobación y pone la tabla en la incidencia que abre, con qué hacer
   en cada caso («mantener el parche» o «quitar tal función»).
@@ -100,3 +103,14 @@ volvió a reproducir los cuatro fallos y los cuatro controles salieron bien.
 Se mantienen los parches. Véanse los avisos de
 [12.4.0](https://github.com/sirenaapp/sirenaapp.github.io/issues/7) y
 [12.4.1](https://github.com/sirenaapp/sirenaapp.github.io/issues/8).
+
+18-12-2026, Mermaid 13.0.0, reescrito: los rótulos son texto SVG y las fórmulas
+van en un complemento aparte. La comprobación de entonces dio por corregida la
+fórmula sin partir sin haberla medido (no encontró las cajas y comparó 0 px con
+0 px) y pidió comprobar a mano los otros tres fallos. Se adaptaron las mediciones
+a las dos formas de dibujar. Con ellas, la 12.4.1 da los cuatro fallos como
+vigentes, con las medidas de siempre, y la 13.0.0 los cuatro como corregidos. Para
+saber que en la 13 también los detectaría, se provocaron a propósito en el dibujo
+(sin saltos de línea en los rótulos y sin el rectángulo de fondo) y los dio como
+vigentes. Con el complemento sin descargar, los tres ejemplos con fórmula quedan
+sin resultado.
