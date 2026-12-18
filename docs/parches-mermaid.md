@@ -41,9 +41,33 @@ Desde la 13, Mermaid dibuja las fórmulas con un complemento aparte,
 comprobación lo descarga sola, en la misma versión que Mermaid, y no da
 resultado de un ejemplo con fórmula si la fórmula no se ha dibujado.
 
-Con Mermaid 13.0.0 los cuatro fallos salen corregidos (18-12-2026). Para pasar
-Sirena a la 13 hay que incluir antes el complemento, que
-`scripts/actualizar-mermaid.sh` no trae, y probarlo dentro de Sirena.
+Con Mermaid 13.0.0 los cuatro fallos salen corregidos (18-12-2026).
+
+### Qué hay que adaptar para pasar Sirena a la 13
+
+Probado el 18-12-2026 en una copia de Sirena, en Chromium, con
+`@mermaid-js/mermaid-max` 13.0.0 empaquetado con esbuild (`--format=esm
+--splitting`, 6,5 MB) en lugar de `vendor/mermaid`:
+
+- **Funciona:** los 135 ejemplos se dibujan sin error, y hacen efecto la forma de
+  las líneas, la separación, el tema, los colores, la letra y el trazo a mano.
+- **Archivo de Mermaid:** el paquete `mermaid` no trae fórmulas, ELK ni trazo a
+  mano, que son complementos; `mermaid-max` los carga cuando hacen falta.
+  `scripts/actualizar-mermaid.sh` copia los archivos de `mermaid` y hay que
+  rehacerlo.
+- **Reconocer los objetos:** las cajas ya no llevan `id="…-flowchart-A-0"`, sino
+  `data-id="A"`, y en el mapa mental no hay `g.node`. El doble clic no abre el
+  editor en cajas, bloques, estados, clases ni mapas mentales (sí en los rótulos
+  de flecha). Hay que revisar `ID_CAJA`, `objetoDelDiagrama`, `selectorBloque`,
+  `cajaMapaDibujada` y lo que los usa, también el botón derecho. Las formas
+  antiguas tienen que seguir valiendo: dentro de eXeLearning se dibuja con su
+  Mermaid 11.
+- **Colores del tema:** `getConfig().themeVariables` llega vacío, y de ahí parte
+  «Color propio…» (`variablesDelTema`).
+- **Aspecto:** cambian los colores de serie del mapa mental, el de sectores, la
+  línea del tiempo y otros, y los rótulos de flecha llevan caja. Lo notarán los
+  diagramas ya compartidos por enlace o incrustados.
+- **Sin probar:** Firefox, WebKit, móvil, PNG, el botón derecho y el modo eXe.
 
 ## Cómo se quita un parche
 
