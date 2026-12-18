@@ -33,6 +33,20 @@ La comprobación se hace midiendo el dibujo, no mirando si la incidencia está
 cerrada: una incidencia puede cerrarse sin que la corrección haya salido aún en
 una versión publicada, o corregirse sin cerrarse.
 
+## Mermaid 13: la comprobación automática no vale todavía
+
+Mermaid 13 está reescrito y dibuja las fórmulas con un complemento aparte,
+`@mermaid-js/plugin-math` (unos 1,9 MB, con MathJax), que hay que registrar con
+`mermaid.registerPlugins([math])`. Sin él, `$$…$$` sale como texto literal.
+`scripts/comprobar-parches.mjs` no lo carga y busca los rótulos en HTML, que la
+13 ya no usa por defecto: su tabla da por corregido el primer fallo sin haber
+dibujado la fórmula y pide comprobar a mano los otros tres.
+
+Comprobado a mano el 18-12-2026 con Mermaid 13.0.0 y el complemento, en Chrome a
+escala 1,75, con un ejemplo de cada caso: los cuatro fallos de la tabla salen
+bien. Falta probarlo dentro de Sirena. Para pasar a la 13 hay que incluir el
+complemento y adaptar antes la comprobación.
+
 ## Cómo se quita un parche
 
 1. Actualizar Mermaid con `scripts/actualizar-mermaid.sh`.
